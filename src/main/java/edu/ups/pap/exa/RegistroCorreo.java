@@ -1,10 +1,10 @@
 package edu.ups.pap.exa;
 
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
+    private final Registro siguiente;
 
     public RegistroCorreo(Registro siguiente) {
-        // TODO
+        this.siguiente = siguiente;
     }
 
     /**
@@ -15,9 +15,15 @@ public final class RegistroCorreo implements Registro {
      * 
      * @see edu.ups.pap.exa.Registro#registrar(edu.ups.pap.exa.Solicitud)
      */
+    
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
+        if(solicitud.correo() != null && solicitud.codigo() != null){
+            //validar con la expresion regular
+            //SI: Correo valido : entregar una misma solicitud al registro recibido
+            String expresionRegular = "(^[a-zA-Z\\d+.-_][.-_]*?$)(UPS|EDU|EC|EST|UPS|EDU|EC)^\t";
+            //^[a-zA-Z]
+        }       
         return false;
     }
 }

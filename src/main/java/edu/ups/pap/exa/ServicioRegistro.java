@@ -1,21 +1,29 @@
 package edu.ups.pap.exa;
 
+import java.util.List;
+
 public final class ServicioRegistro implements Registro {
-    public ServicioRegistro(Registro registro) {
-        // TODO
+    private Registro registro;
+    private List<OyenteRegistro> oyentes;
+    
+    public ServicioRegistro(Registro registroAsignado) {
+        this.registro = registroAsignado;
     }
-
+    //administra destinatarios
     public void suscribir(OyenteRegistro oyente) {
-        // TODO
+        oyentes.add(oyente);
     }
-
+    //administra destinatarios : los DESUSCRIBE
     public void desuscribir(OyenteRegistro oyente) {
-        // TODO
+        oyentes.remove(oyente);
     }
 
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
+        this.registro.registrar(solicitud);
+        for(OyenteRegistro oyente : oyentes){
+            //if(registro.)
+        }
         return false;
     }
 }

@@ -2,24 +2,43 @@ package edu.ups.pap.exa;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public final class RegistroAuditoria implements Registro {
-    // private final Registro siguiente;
-    // private final List<Intento> intentos = new ArrayList<>();
+    private final Registro siguiente;
+    private final List<Intento> intentos = new ArrayList<>();
 
     public RegistroAuditoria(Registro siguiente) {
-        // TODO: this.siguiente = Objects.requireNonNull(siguiente);
+        this.siguiente = siguiente;
+    }
+    
+    public Registro getSiguiente() {
+        return siguiente;
     }
 
+    public List<Intento> getIntentos() {
+        return intentos;
+    }
+    
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
-        return false;
+       this.siguiente.registrar(solicitud); //this.siguiente es el registro recibido
+            if(solicitud == null){
+                for(Intento intento : intentos){
+                    String codigoIntento = intento.codigo();
+                    codigoIntento = null;
+                }
+            }
+        return registrar(solicitud);
+    }
+    public List<Intento> historial() {
+        return intentos;
     }
 
-    public List<Intento> historial() {
-        // TODO: return List.copyOf(intentos);
-        return null;
-    }
+
+
 }
+        
+    
+
+
+

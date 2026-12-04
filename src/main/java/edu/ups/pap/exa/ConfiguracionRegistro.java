@@ -3,15 +3,19 @@ package edu.ups.pap.exa;
 import java.util.Set;
 
 public final class ConfiguracionRegistro {
-    private ConfiguracionRegistro() {}
+
+    private static ConfiguracionRegistro configuracionRegistro;
+
+    private ConfiguracionRegistro() {
+        configuracionRegistro = new ConfiguracionRegistro();
+    }
 
     public static ConfiguracionRegistro obtenerInstancia() {
-        // TODO
-        return null;
+        return configuracionRegistro;
     }
 
     public Set<String> dominiosPermitidos() {
-        // TODO
-        return Set.of();
+        //se devuelve el conjunto de Strings con minuscula
+        return Set.of("ups.edu.ec".toLowerCase(), "est.ups.edu.ec".toLowerCase());
     }
 }
